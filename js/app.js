@@ -145,6 +145,59 @@
       (f.closest('.orc-modal') ? '<button type="button" class="btn btn-contorno ok-voltar" data-fechar>Voltar ao site</button>' : '') +
     '</div>';
   }
+  /* ---------- FOTO EM TELA CHEIA (galeria das células) ---------- */
+  var tc = document.createElement('div');
+  tc.className = 'tela-cheia'; tc.hidden = true; tc.setAttribute('role', 'dialog'); tc.setAttribute('aria-modal', 'true'); tc.setAttribute('aria-label', 'Foto em tela cheia');
+  tc.innerHTML = '<div class="tc-topo"><span class="tc-titulo"></span><span class="tc-num"></span>' +
+      '<button class="tc-fechar" aria-label="Fechar">' + I('fechar') + '</button></div>' +
+    '<div class="tc-palco"><img alt=""></div>' +
+    '<button class="tc-seta tc-ant" aria-label="Foto anterior">' + I('seta', 'vira') + '</button>' +
+    '<button class="tc-seta tc-prox" aria-label="Próxima foto">' + I('seta') + '</button>' +
+    '<p class="tc-leg"></p>';
+  document.body.appendChild(tc);
+  var tcFotos = [], tcI = 0, tcVolta = null;
+  function tcMostra(n) {
+    tcI = (n + tcFotos.length) % tcFotos.length;
+    var img = tc.querySelector('.tc-palco img');
+    img.classList.remove('entra'); void img.offsetWidth;
+    img.src = tcFotos[tcI].src; img.alt = tcFotos[tcI].leg || ''; img.classList.add('entra');
+    tc.querySelector('.tc-leg').textContent = tcFotos[tcI].leg || '';
+    tc.querySelector('.tc-num').textContent = tcFotos.length > 1 ? (tcI + 1) + ' / ' + tcFotos.length : '';
+  }
+  function telaCheia(fotos, inicio, titulo) {
+    tcFotos = fotos; tcVolta = document.activeElement;
+    tc.classList.toggle('uma', fotos.length < 2);
+    tc.querySelector('.tc-titulo').textContent = titulo || '';
+    tcMostra(inicio || 0);
+    tc.hidden = false; document.body.classList.add('travado');
+    requestAnimationFrame(function () { tc.classList.add('aberta'); });
+    tc.querySelector('.tc-fechar').focus({ preventScroll: true });
+  }
+  function fecharTelaCheia() {
+    if (tc.hidden) return;
+    tc.classList.remove('aberta'); document.body.classList.remove('travado');
+    setTimeout(function () { tc.hidden = true; }, 250);
+    if (tcVolta && tcVolta.focus) tcVolta.focus({ preventScroll: true });
+  }
+  tc.addEventListener('click', function (e) {
+    if (e.target.closest('.tc-ant')) tcMostra(tcI - 1);
+    else if (e.target.closest('.tc-prox')) tcMostra(tcI + 1);
+    else if (e.target.closest('.tc-fechar') || !e.target.closest('img')) fecharTelaCheia();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (tc.hidden) return;
+    if (e.key === 'Escape') { e.stopImmediatePropagation(); fecharTelaCheia(); }
+    else if (e.key === 'ArrowLeft') tcMostra(tcI - 1);
+    else if (e.key === 'ArrowRight') tcMostra(tcI + 1);
+  }, true);
+  // arrastar o dedo para os lados troca a foto (celular)
+  var tcX = null;
+  tc.addEventListener('touchstart', function (e) { tcX = e.touches[0].clientX; }, { passive: true });
+  tc.addEventListener('touchend', function (e) {
+    if (tcX === null) return; var dx = e.changedTouches[0].clientX - tcX; tcX = null;
+    if (Math.abs(dx) > 50 && tcFotos.length > 1) tcMostra(tcI + (dx < 0 ? 1 : -1));
+  });
+
   var caixaOrc = document.createElement('div');
   caixaOrc.className = 'orc-modal'; caixaOrc.hidden = true; caixaOrc.setAttribute('role', 'dialog'); caixaOrc.setAttribute('aria-modal', 'true');
   document.body.appendChild(caixaOrc);
@@ -408,13 +461,22 @@
         document.dispatchEvent(new CustomEvent('celula3d:montar', { detail: sec }));
       } else document.dispatchEvent(new CustomEvent('celula3d:montar', { detail: null }));
       $('painelCat').querySelectorAll('.abas button').forEach(function (b) { var at = +b.dataset.cel === i; b.classList.toggle('ativo', at); b.setAttribute('aria-selected', at); });
-      var minis = $('painelCel').querySelectorAll('.cel-minis button');
-      minis.forEach(function (b) {
+      var minis = $('painelCel').querySelectorAll('.cel-minis button'), fotoAtual = 0;
+      minis.forEach(function (b, k) {
         b.onclick = function () {
-          $('celFoto').src = b.dataset.src; $('celLegenda').textContent = b.dataset.leg;
+          $('celFoto').src = b.dataset.src; $('celLegenda').textContent = b.dataset.leg; fotoAtual = k;
           minis.forEach(function (x) { x.classList.toggle('ativo', x === b); });
         };
       });
+      // clicar na foto grande abre em tela cheia
+      var cf = $('celFoto').parentNode;
+      cf.insertAdjacentHTML('beforeend', '<span class="cel-ampliar" aria-hidden="true">' + I('ampliar') + '</span>');
+      cf.setAttribute('role', 'button'); cf.tabIndex = 0; cf.setAttribute('aria-label', 'Ver foto em tela cheia');
+      var abre = function () {
+        telaCheia([].map.call(minis.length ? minis : [{ dataset: { src: $('celFoto').src, leg: 'Vista geral' } }], function (b) { return { src: b.dataset.src, leg: b.dataset.leg }; }), fotoAtual, c.codigo + ' — ' + c.nome);
+      };
+      cf.onclick = abre;
+      cf.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abre(); } };
     };
 
     var mostrarCategoria = function (i) {
