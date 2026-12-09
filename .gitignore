@@ -1,0 +1,6 @@
+# arquivos temporários
+_tmp/
+*.tmp
+Thumbs.db
+desktop.ini
+.vercel

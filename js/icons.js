@@ -1,0 +1,56 @@
+/* Ícones (SVG de traço). Para adicionar um ícone novo, crie uma chave
+   com o desenho em <path>/<circle> num quadro 24x24. */
+window.ICONES = {
+  robo: '<path d="M4 21h8"/><path d="M8 21v-4"/><circle cx="8" cy="15" r="2"/><path d="M9.5 13.5 14 8"/><circle cx="15" cy="7" r="2"/><path d="M16.5 5.5 19 3"/><path d="M19 3l2 2-2 2"/>',
+  solda: '<path d="M3 21l7-7"/><path d="M10 14l3-3 3 3-3 3z"/><path d="M17 4l1 3"/><path d="M21 7l-3 1"/><path d="M20 12l-2-1"/><path d="M14 3l1 2"/>',
+  engrenagem: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+  visao: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  clp: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 8h2M7 12h2M7 16h2"/><path d="M13 8h4v8h-4z"/>',
+  raio: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  escudo: '<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
+  chave: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+  grafico: '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>',
+  cubo: '<path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/>',
+  esteira: '<circle cx="6" cy="16" r="3"/><circle cx="18" cy="16" r="3"/><path d="M6 13h12M6 19h12"/><rect x="9" y="5" width="6" height="6"/>',
+  codigo: '<path d="m8 8-5 4 5 4"/><path d="m16 8 5 4-5 4"/><path d="m14 4-4 16"/>',
+  pintura: '<path d="M4 4h12v5H4z"/><path d="M16 6h3v5h-8v3"/><rect x="9" y="14" width="4" height="7" rx="1"/>',
+  palete: '<rect x="4" y="3" width="7" height="6"/><rect x="13" y="3" width="7" height="6"/><rect x="4" y="11" width="16" height="6"/><path d="M3 20h18M6 17v3M12 17v3M18 17v3"/>',
+  painel: '<rect x="4" y="2" width="16" height="20" rx="1"/><path d="M12 2v20"/><circle cx="8" cy="7" r="1"/><circle cx="16" cy="7" r="1"/><path d="M7 12h2M15 12h2M7 16h2M15 16h2"/>',
+  nuvem: '<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/>',
+  ciclo: '<path d="M20 11a8 8 0 0 0-14.9-3.5M4 13a8 8 0 0 0 14.9 3.5"/><path d="M4 4v4h4M20 20v-4h-4"/>',
+  porta: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M12 8v6M9 11l3 3 3-3"/>',
+  troca: '<path d="M4 8h15l-4-4M20 16H5l4 4"/>',
+  gira: '<path d="M3 12a9 9 0 0 1 15.5-6.2M21 12a9 9 0 0 1-15.5 6.2"/><path d="M18 2v4h-4M6 22v-4h4"/><circle cx="12" cy="12" r="2.5"/>',
+  teto: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+  barreira: '<path d="M12 3v12M8 7l4-4 4 4"/><path d="M4 21h16M6 17h12"/>',
+  gota: '<path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>',
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/>',
+  alvo: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+  vassoura: '<path d="M20 3 11 12"/><path d="M11 12c-2-1-4.5-.5-6 1.5L3 21c3 .3 6.2-.3 8-2.2 1.5-1.6 1.8-4 0-6.8z"/><path d="M6.5 16.5 9 19"/>',
+  lupa: '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4"/><path d="M8.5 11h5M11 8.5v5"/>',
+  ajustes: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+  dados: '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/>',
+  capelo: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>',
+  baixar: '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/>',
+  /* usados pelo layout */
+  check: '<path d="m5 12 5 5 9-10"/>',
+  mais: '<path d="M12 5v14M5 12h14"/>',
+  play: '<path d="M8 5v14l11-7z"/>',
+  seta: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  telefone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+  email: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',
+  local: '<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+  relogio: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
+  fechar: '<path d="M6 6l12 12M18 6 6 18"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/>',
+  linkedin: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>',
+  youtube: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
+  facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+  whatsapp: '<path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .7a4 4 0 0 1-1.7-1.7l.7-1-1-2z"/>',
+};
+
+window.icone = function (nome, classe) {
+  var d = window.ICONES[nome] || window.ICONES.cubo;
+  return '<svg class="ico ' + (classe || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+};
