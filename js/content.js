@@ -89,14 +89,6 @@ window.SITE = {
     },
   ],
 
-  /* Destaque fixo no topo do banner (aparece em todos os slides). O clique abre a caixa de
-     orçamento com o assunto abaixo. Para tirar, apague o bloco inteiro. */
-  bannerDestaque: {
-    titulo: "Projetos especiais",
-    texto: "Desenvolvemos soluções sob medida, de acordo com a necessidade da sua produção.",
-    orcamento: "Projeto especial sob medida",
-  },
-
   /* ---------- SOLUÇÕES / ÁREAS DE ATUAÇÃO ----------
      Aparecem no carrossel de cards e na barra de atalhos ("atalho" troca o nome só na barra).
      O botão "+" de cada card abre os detalhes (texto e itens).
@@ -690,7 +682,7 @@ window.SITE = {
       "Agendamos a conversa e enviamos a proposta",
     ],
     botao: "Solicitar orçamento",
-    envio: "https://formsubmit.co/ajax/atendimento@imajautomacao.com.br",
+    envio: "https://formsubmit.co/ajax/e24bac1138644a90698acf25a8aea115",   // código do FormSubmit para atendimento@imajautomacao.com.br (esconde o e-mail de robôs de spam)
     sucesso: "Recebemos seus dados. Nossa equipe entrará em contato em breve para agendar a conversa.",
     consentimento: "Eu concordo em receber comunicações da IMAJ.",
     privacidade: "A IMAJ está comprometida a proteger e respeitar sua privacidade. Usaremos seus dados para responder a esta solicitação e, se você autorizar, para enviar comunicações. Você pode alterar suas preferências a qualquer momento.",

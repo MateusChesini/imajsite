@@ -17,6 +17,16 @@
 
   /* ---------- ORÇAMENTO (formulário e caixa) ---------- */
   var O = S.orcamento || {};
+  // países do campo Celular: [sigla (bandeira), nome, código]. O primeiro é o padrão.
+  var PAISES = [['br','Brasil','+55'],['de','Alemanha','+49'],['ao','Angola','+244'],['ar','Argentina','+54'],['bo','Bolívia','+591'],
+    ['ca','Canadá','+1'],['cl','Chile','+56'],['cn','China','+86'],['co','Colômbia','+57'],['ec','Equador','+593'],['es','Espanha','+34'],
+    ['us','Estados Unidos','+1'],['fr','França','+33'],['in','Índia','+91'],['it','Itália','+39'],['jp','Japão','+81'],['mx','México','+52'],
+    ['mz','Moçambique','+258'],['py','Paraguai','+595'],['pe','Peru','+51'],['pt','Portugal','+351'],['gb','Reino Unido','+44'],
+    ['za','África do Sul','+27'],['uy','Uruguai','+598'],['ve','Venezuela','+58'],['', 'Outro país', '']];
+  var bandeira = function (sigla) {
+    return sigla ? '<img class="bandeira" src="https://flagcdn.com/' + sigla + '.svg" alt="" width="22" height="16">'
+                 : '<svg class="bandeira" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  };
   var UFS = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
   var nForm = 0;
   function formOrcamento(assunto) {
@@ -34,7 +44,11 @@
         '<label class="campo campo-uf"><span>Estado</span><select name="estado"><option value="">Selecione o estado</option>' +
           UFS.map(function (u) { return '<option>' + u + '</option>'; }).join('') + '</select></label>' +
         campo('cidade', 'Cidade*', 'required autocomplete="address-level2"') +
-        '<label class="campo"><span>Celular*</span><div class="tel"><span class="ddi"><svg class="bandeira" viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="3" fill="#009b3a"/><path d="M14 2.5 25.5 10 14 17.5 2.5 10z" fill="#fedf00"/><circle cx="14" cy="10" r="4.6" fill="#002776"/></svg>+55</span><input name="celular" type="tel" required inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000"></div></label>' +
+        '<div class="campo"><label for="' + id + 'tel">Celular*</label><div class="tel">' +
+          '<span class="ddi"><span class="ddi-ver">' + bandeira('br') + '<b>+55</b></span>' + I('seta', 'ddi-seta') +
+            '<select name="ddi" aria-label="País do celular">' + PAISES.map(function (p, i) {
+              return '<option value="' + i + '"' + (i ? '' : ' selected') + '>' + p[1] + (p[2] ? ' (' + p[2] + ')' : '') + '</option>' + (i ? '' : '<option disabled>──────────</option>'); }).join('') + '</select></span>' +
+          '<input id="' + id + 'tel" name="celular" type="tel" required inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000"></div></div>' +
         campo('assunto', 'Assunto ou processo de interesse*', 'required value="' + esc(assunto) + '"', 'inteiro') +
         '<label class="campo inteiro"><span>Conte mais sobre a peça ou o processo <em>(opcional)</em></span><textarea name="mensagem" rows="3"></textarea></label>' +
         campo('verificacao', a + ' + ' + b + ' = ?*', 'required inputmode="numeric" autocomplete="off"', 'curto') +
@@ -48,10 +62,25 @@
   }
   function ligarFormularios(raiz) {
     raiz.querySelectorAll('.form-orc').forEach(function (f) {
-      var tel = f.querySelector('[name=celular]'), pais = f.querySelector('[name=pais]');
+      var tel = f.querySelector('[name=celular]'), pais = f.querySelector('[name=pais]'), ddi = f.querySelector('[name=ddi]');
       var ehBrasil = function () { return /^bra[sz]il$/i.test(pais.value.trim()); };
+      var simples = function (s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase(); };
+      // troca a bandeira e o código mostrados; no Brasil o número ganha a máscara (00) 00000-0000
+      var mostraDdi = function () {
+        var p = PAISES[+ddi.value];
+        f.querySelector('.ddi-ver').innerHTML = bandeira(p[0]) + '<b>' + (p[2] || '+') + '</b>';
+        tel.placeholder = p[2] === '+55' ? '(00) 00000-0000' : (p[2] ? 'Número com código de área' : '+ código do país e número');
+        if (p[2] !== '+55') tel.value = tel.value.replace(/[()]/g, '').replace(/\s+/g, ' ').trim();
+      };
+      ddi.addEventListener('change', mostraDdi);
+      // escrever o país no campo "País" já escolhe o código do celular
+      pais.addEventListener('input', function () {
+        var nome = simples(pais.value), i = PAISES.findIndex(function (p) { return p[2] && simples(p[1]) === nome; });
+        if (i < 0 && /^(eua|usa|united states)$/.test(nome)) i = 11;
+        if (i >= 0 && +ddi.value !== i) { ddi.value = i; mostraDdi(); }
+      });
       tel.addEventListener('input', function () {
-        if (!ehBrasil()) return;
+        if (PAISES[+ddi.value][2] !== '+55') return;
         var d = tel.value.replace(/\D/g, '').slice(0, 11), r = d;
         if (d.length > 2) r = '(' + d.slice(0, 2) + ') ' + d.slice(2);
         if (d.length > 7) r = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
@@ -71,16 +100,30 @@
         }
         var dados = new FormData(f);
         if (dados.get('_site')) { sucesso(f); return; }   // robô de spam
-        dados.delete('_site'); dados.delete('verificacao');
+        var pd = PAISES[+dados.get('ddi')] || PAISES[0];
+        dados.set('celular', (pd[2] ? pd[2] + ' ' : '') + dados.get('celular'));   // e-mail recebe o número com o código do país
+        dados.delete('ddi'); dados.delete('_site'); dados.delete('verificacao');
         dados.append('_subject', 'Solicitação de orçamento — ' + dados.get('assunto'));
         if (O.envio) {
-          var btn = f.querySelector('.btn-enviar'); btn.disabled = true; btn.classList.add('enviando');
-          dados.append('_template', 'table');   // FormSubmit: e-mail em formato de tabela
-          fetch(O.envio, { method: 'POST', body: dados, headers: { Accept: 'application/json' } })
-            .then(function (r) { if (!r.ok) throw r; return r.json().catch(function () { return {}; }); })
+          var btn = f.querySelector('.btn-enviar'), rotBtn = btn.innerHTML;
+          btn.disabled = true; btn.classList.add('enviando'); btn.innerHTML = '<i class="giro"></i>Enviando…';
+          // e-mail com rótulos legíveis; "Responder" vai direto para o cliente
+          var rotulos = { nome: 'Nome', email: 'E-mail', empresa: 'Empresa', cargo: 'Cargo', pais: 'País', estado: 'Estado', cidade: 'Cidade', celular: 'Celular', assunto: 'Assunto', mensagem: 'Detalhes', comunicacoes: 'Aceita receber comunicações' };
+          var envio = new FormData();
+          dados.forEach(function (v, k) { envio.append(rotulos[k] || k, k === 'comunicacoes' ? 'Sim' : v); });
+          if (!dados.get('comunicacoes')) envio.append(rotulos.comunicacoes, 'Não');
+          envio.append('_replyto', dados.get('email'));
+          envio.append('_template', 'table');   // FormSubmit: e-mail em formato de tabela
+          fetch(O.envio, { method: 'POST', body: envio, headers: { Accept: 'application/json' } })
+            .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw j; return j; }); })
             .then(function (j) { if (j && String(j.success) === 'false') throw j; sucesso(f); })
-            .catch(function () { erro.textContent = 'Não foi possível enviar agora. Tente de novo ou fale com a gente: ' + E.telefone + ' · ' + E.email; })
-            .then(function () { btn.disabled = false; btn.classList.remove('enviando'); });
+            .catch(function (j) {
+              if (window.console) console.warn('Envio do orçamento falhou:', j);
+              erro.textContent = /activat/i.test((j && j.message) || '')
+                ? 'O formulário ainda está aguardando ativação. Fale com a gente: ' + E.telefone + ' · ' + E.email
+                : 'Não foi possível enviar agora. Tente de novo ou fale com a gente: ' + E.telefone + ' · ' + E.email;
+              btn.disabled = false; btn.classList.remove('enviando'); btn.innerHTML = rotBtn;
+            });
         } else {
           var rot = { nome: 'Nome', email: 'E-mail', empresa: 'Empresa', cargo: 'Cargo', pais: 'País', estado: 'Estado', cidade: 'Cidade', celular: 'Celular', assunto: 'Assunto', mensagem: 'Detalhes', comunicacoes: 'Aceita comunicações' };
           var corpo = Object.keys(rot).map(function (k) { return rot[k] + ': ' + (dados.get(k) || '-'); }).join('\n');
@@ -92,7 +135,15 @@
   }
   function sucesso(f, txt) {
     var corpo = f.closest('.orc-corpo'); if (corpo) corpo.classList.add('enviado');
-    f.innerHTML = '<div class="orc-ok">' + I('check') + '<h3>Solicitação registrada!</h3><p>' + esc(txt || O.sucesso || 'Recebemos seus dados. Nossa equipe entrará em contato em breve.') + '</p></div>';
+    var nome = ((f.querySelector('[name=nome]') || {}).value || '').trim().split(/\s+/)[0];
+    f.innerHTML = '<div class="orc-ok" role="status">' +
+      '<svg class="ok-anim" viewBox="0 0 100 100" aria-hidden="true">' +
+        '<circle class="ok-onda" cx="50" cy="50" r="38"/><circle class="ok-fundo" cx="50" cy="50" r="38"/>' +
+        '<circle class="ok-aro" cx="50" cy="50" r="38"/><path class="ok-check" d="M31 51 l13 13 l26 -28"/></svg>' +
+      '<h3>' + (nome ? 'Obrigado, ' + esc(nome) + '!' : 'Solicitação enviada!') + '</h3>' +
+      '<p>' + esc(txt || O.sucesso || 'Recebemos seus dados. Nossa equipe entrará em contato em breve.') + '</p>' +
+      (f.closest('.orc-modal') ? '<button type="button" class="btn btn-contorno ok-voltar" data-fechar>Voltar ao site</button>' : '') +
+    '</div>';
   }
   var caixaOrc = document.createElement('div');
   caixaOrc.className = 'orc-modal'; caixaOrc.hidden = true; caixaOrc.setAttribute('role', 'dialog'); caixaOrc.setAttribute('aria-modal', 'true');
@@ -114,7 +165,7 @@
   }
   function fecharOrcamento() { if (caixaOrc.hidden) return; caixaOrc.hidden = true; document.body.classList.remove('travado'); }
   caixaOrc.addEventListener('mousedown', function (e) { if (e.target === caixaOrc) fecharOrcamento(); });
-  caixaOrc.addEventListener('click', function (e) { if (e.target.closest('.fechar-modal')) fecharOrcamento(); });
+  caixaOrc.addEventListener('click', function (e) { if (e.target.closest('.fechar-modal, [data-fechar]')) fecharOrcamento(); });
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-orcamento]');
     if (!b) return;

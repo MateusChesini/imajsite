@@ -103,7 +103,6 @@ Uma categoria nova vira botão de filtro sozinha.
 A seção de clientes só aparece quando houver pelo menos um.
 
 **Slides do banner** — em `slides: [ ... ]`, cada bloco é um slide em tela cheia (etiqueta, título, texto, foto, botão). Copie um bloco para criar mais um. Fotos de banner: deitadas, ~1920 px de largura.
-**Destaque "Projetos especiais"** — o bloco `bannerDestaque` (logo abaixo de `slides`) é a faixa que aparece no alto do texto de todos os slides do banner. O clique abre a caixa de orçamento com o assunto de `orcamento`. Para tirar, apague o bloco.
 
 **Barra de atalhos de baixo** — mostra as primeiras soluções da lista; a quantidade fica em `atalhos: 5`. A ordem da lista `solucoes` define quais aparecem.
 
@@ -120,11 +119,12 @@ Todo botão "Solicitar orçamento" abre a mesma caixa. A seção de contato, no 
 
 Textos da caixa: `orcamento` no `content.js`. Para onde vão os dados: campo `envio`.
 
-**Como está hoje: FormSubmit** (`envio: "https://formsubmit.co/ajax/atendimento@imajautomacao.com.br"`). É gratuito e não precisa de servidor. Cada pedido chega como e-mail em atendimento@imajautomacao.com.br, com os dados numa tabela e o assunto "Solicitação de orçamento — ...". Responder ao e-mail responde direto ao cliente.
+**Como está hoje: FormSubmit, já ativado** (`envio: "https://formsubmit.co/ajax/e24bac1138644a90698acf25a8aea115"`). Esse código aleatório é o endereço atendimento@imajautomacao.com.br escondido, para robôs não lerem o e-mail no código do site. É gratuito e não precisa de servidor. Cada pedido chega como e-mail em atendimento@, com os dados numa tabela (Nome, E-mail, Celular com o código do país…) e o assunto "Solicitação de orçamento — ...". Responder ao e-mail responde direto ao cliente.
 
-**Ativação (uma vez só):** o primeiro envio não entrega o pedido. Em vez disso, o FormSubmit manda para atendimento@ um e-mail "Activate Form". Clique no botão de ativação e, a partir daí, os pedidos chegam normalmente. Faça esse primeiro envio você mesmo, como teste, de preferência já no site publicado. Se cair no spam, marque como "não é spam".
+**Ativação:** feita em 2026-12-09 para o domínio imajautomacao.com.br. Se o site mudar de endereço, o FormSubmit pode pedir a ativação de novo: o primeiro envio não chega, e vem para atendimento@ um e-mail "Activate Form". Clique no botão e envie de novo. O site avisa "aguardando ativação" quando isso acontece.
 
-**Esconder o e-mail no código (opcional):** depois de ativado, o e-mail de confirmação traz um endereço aleatório (algo como `formsubmit.co/el/xxxxxx`). Troque o e-mail no `envio` por esse código: `https://formsubmit.co/ajax/xxxxxx`. Isso evita que robôs leiam o endereço no código do site.
+**Celular:** a lista de países fica em `PAISES`, no começo do js/app.js ([sigla da bandeira, nome, código]). Escrever o país no campo "País" já escolhe o código.
+
 
 **Outras opções:**
 - `envio: ""` abre o programa de e-mail da pessoa com tudo preenchido.
